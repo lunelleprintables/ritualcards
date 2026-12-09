@@ -11,12 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Serif+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5Z8XLQXJ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KVB79JB6');</script>
+<!-- End Google Tag Manager -->
 <style>
 :root{
   --ink:#4a3752;
@@ -263,6 +264,10 @@ footer em{color:#dcc9de}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KVB79JB6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <header class="top">
   <div class="wrap">
@@ -566,6 +571,25 @@ const rail = document.getElementById("rail");
 const step = () => Math.min(rail.clientWidth * 0.8, 640);
 document.getElementById("next").addEventListener("click", () => rail.scrollBy({left: step(), behavior: "smooth"}));
 document.getElementById("prev").addEventListener("click", () => rail.scrollBy({left: -step(), behavior: "smooth"}));
+</script>
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    var href=a.getAttribute('href')||'';
+    var platform=/gumroad\.com/i.test(href)?'gumroad':(/lava\.top/i.test(href)?'lava_top':'');
+    if(!platform)return;
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({
+      event:'cta_click',
+      cta_platform:platform,
+      cta_url:href,
+      cta_text:(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,80),
+      cta_page:location.pathname
+    });
+  });
+})();
 </script>
 </body>
 </html>
